@@ -46,12 +46,8 @@
     min-height:100dvh;
     overflow-x:hidden;
   }
-  body::before{
-    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
-    background:
-      radial-gradient(1200px 500px at 90% -10%, rgba(192,154,62,.10), transparent 60%),
-      radial-gradient(900px 400px at -20% 10%, rgba(18,67,60,.07), transparent 60%);
-  }
+  /* flat paper — no beige blotches */
+  body::before{content:none;}
   button{font-family:inherit; color:inherit; border:0; background:none; padding:0; cursor:pointer;}
   a{color:inherit;}
 
@@ -94,35 +90,46 @@
     font-family:var(--serif); font-weight:600; font-size:37px; line-height:1.02; letter-spacing:-.5px; margin:0;
   }
   h1.display em{font-style:italic; color:var(--accent);}
-  .lede{font-size:14px; color:var(--ink-2); margin:12px 0 0; max-width:33ch;}
+  .lede{font-size:14px; color:var(--ink-2); margin:12px 0 0; max-width:42ch;}
   .rule{height:1px; background:var(--line); margin:22px 0 18px;}
 
   .sec-head{display:flex; align-items:baseline; justify-content:space-between; margin:26px 0 12px;}
+  .lede + .sec-head{margin-top:20px;}
   .sec-head h2{font-family:var(--serif); font-size:20px; font-weight:600; margin:0; letter-spacing:.1px;}
   .sec-head span{font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:700;}
 
   /* quick strip */
-  .strip{display:flex; gap:10px; overflow-x:auto; padding:2px 0 6px; margin:0 -18px 0; padding-left:18px; padding-right:18px; scrollbar-width:none;}
+  .strip{display:flex; gap:10px; overflow-x:auto; padding:2px 0 8px; margin:0 -18px 0; padding-left:18px; padding-right:18px; scrollbar-width:none; scroll-snap-type:x mandatory;}
   .strip::-webkit-scrollbar{display:none;}
   .chipcard{
-    flex:none; width:150px; text-align:left; background:var(--white); border:1px solid var(--line);
-    border-radius:14px; padding:12px 12px 11px; box-shadow:var(--shadow);
+    flex:none; width:170px; min-height:124px; text-align:left; background:var(--white); border:1px solid var(--line);
+    border-radius:16px; padding:13px 14px 12px; box-shadow:0 1px 2px rgba(20,23,28,.05), 0 10px 24px -16px rgba(20,23,28,.3);
+    display:flex; flex-direction:column; scroll-snap-align:start;
   }
-  .chipcard b{display:block; font-size:15px; line-height:1.3; letter-spacing:-.2px;}
-  .chipcard span{display:block; font-size:10.5px; color:var(--muted); margin-top:6px;}
+  .chipcard .qi{
+    width:38px; height:38px; border-radius:50%; background:var(--tint,#FCE8DF);
+    display:grid; place-items:center; color:var(--accent); flex:none;
+  }
+  .chipcard .qi svg{width:19px; height:19px; display:block;}
+  .chipcard b{display:block; font-size:16px; line-height:1.3; letter-spacing:-.3px; margin-top:auto; padding-top:14px;}
+  .chipcard span{display:block; font-size:10.5px; color:var(--muted); margin-top:5px; line-height:1.35;}
 
   /* category grid */
   .grid{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
   .cat{
     position:relative; text-align:left; background:var(--white); border:1px solid var(--line);
-    border-radius:var(--radius); padding:14px 13px 13px; min-height:104px; display:flex; flex-direction:column;
-    box-shadow:var(--shadow); transition:transform .12s ease;
+    border-radius:var(--radius); padding:15px 14px 14px; min-height:120px; display:flex; flex-direction:column;
+    box-shadow:0 1px 2px rgba(20,23,28,.05), 0 10px 24px -18px rgba(20,23,28,.28); transition:transform .12s ease;
   }
   .cat:active{transform:scale(.985);}
-  .cat .ico{width:30px; height:30px; color:var(--accent); margin-bottom:auto;}
-  .cat b{font-size:13.5px; line-height:1.25; margin-top:12px; letter-spacing:-.1px;}
+  .cat .icoball{
+    width:42px; height:42px; border-radius:50%; display:grid; place-items:center; flex:none;
+    background:var(--tint,#FCE8DF); margin-bottom:auto;
+  }
+  .cat .icoball svg{width:21px; height:21px; color:var(--accent);}
+  .cat b{font-size:14px; line-height:1.25; margin-top:14px; letter-spacing:-.15px;}
   .cat i{font-style:normal; font-size:10.5px; color:var(--muted); margin-top:3px;}
-  .cat .count{position:absolute; top:13px; right:13px; font-size:10px; color:var(--muted); font-variant-numeric:tabular-nums;}
+  .cat .count{position:absolute; top:18px; right:14px; font-size:10px; color:var(--muted); font-variant-numeric:tabular-nums;}
 
   /* card rows */
   .rowlist{display:flex; flex-direction:column; gap:8px;}
@@ -167,7 +174,7 @@
   /* spots */
   .area{position:relative; border-radius:18px; overflow:hidden; margin-bottom:12px; box-shadow:var(--shadow); border:1px solid rgba(20,23,28,.08);}
   .area .art{position:relative; padding:18px 16px 16px; color:#fff; display:block; width:100%; text-align:left;}
-  .area .art .kr{font-size:12px; letter-spacing:.32em; opacity:.75;}
+  .area .art .kr{font-size:12px; letter-spacing:.02em; opacity:.8;}
   .area .art h3{font-family:var(--serif); font-size:26px; margin:6px 0 6px; font-weight:600; letter-spacing:-.2px;}
   .area .art p{margin:0; font-size:11.5px; opacity:.86; max-width:30ch; line-height:1.5;}
   .area .art .open{position:absolute; right:14px; bottom:14px; width:26px; height:26px; border-radius:50%; border:1px solid rgba(255,255,255,.5); display:grid; place-items:center; font-size:13px;}
@@ -192,11 +199,21 @@
   .place .desc{font-size:12px; color:var(--ink-2); margin:5px 0 0; line-height:1.5;}
   .place .tags{display:flex; flex-wrap:wrap; gap:5px; margin-top:8px;}
   .tag{font-size:10.5px; padding:4px 8px; background:#F4EFE3; border-radius:999px; color:var(--ink-2); font-weight:600;}
+  .place-actions{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-top:10px;}
   .taxi{
-    margin-top:9px; display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:800;
-    color:var(--accent-ink); background:#FBE9E1; padding:7px 11px; border-radius:9px;
+    display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:800;
+    color:#fff; background:var(--accent); padding:10px 13px; border-radius:10px;
+    box-shadow:0 6px 14px -8px rgba(222,79,39,.9);
   }
-  .taxi svg{width:13px; height:13px;}
+  .taxi:active{transform:translateY(1px);}
+  .taxi svg{width:14px; height:14px;}
+  .mapbtn{
+    display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:700;
+    color:var(--ink); background:#fff; border:1px solid var(--line); padding:9px 11px; border-radius:10px;
+    text-decoration:none; letter-spacing:-.1px;
+  }
+  .mapbtn svg{width:12px; height:12px; color:var(--accent);}
+  .stamp{display:inline-block; font-size:10px; letter-spacing:.14em; text-transform:uppercase; font-weight:800; color:#6F6140; margin:0 0 14px;}
 
   /* ---------- tab bar ---------- */
   .tabbar{
@@ -204,9 +221,8 @@
     max-width:430px; margin:0 auto;
     display:grid; grid-template-columns:repeat(3,1fr);
     padding:8px 10px calc(8px + env(safe-area-inset-bottom));
-    background:rgba(247,243,234,.97);
-    backdrop-filter:saturate(180%) blur(16px); -webkit-backdrop-filter:saturate(180%) blur(16px);
-    border-top:1px solid rgba(222,213,194,.8);
+    background:var(--paper);
+    border-top:1px solid rgba(222,213,194,.9);
   }
   .tab{display:flex; flex-direction:column; align-items:center; gap:3px; padding:5px 0; color:var(--muted); font-size:9.5px; letter-spacing:.06em; text-transform:uppercase; font-weight:800;}
   .tab svg{width:21px; height:21px;}
@@ -216,19 +232,26 @@
   /* ---------- staff card overlay ---------- */
   .overlay{
     position:fixed; inset:0; z-index:100; background:#fff; display:flex; flex-direction:column;
-    padding:max(14px, env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));
-    animation:pop .18s ease-out;
+    padding:max(14px, env(safe-area-inset-top)) 24px calc(16px + env(safe-area-inset-bottom));
+    animation:pop .24s cubic-bezier(.2,.8,.2,1);
   }
-  @keyframes pop{from{opacity:0; transform:scale(.985);} to{opacity:1; transform:none;}}
+  @keyframes pop{from{opacity:0; transform:scale(.965) translateY(10px);} to{opacity:1; transform:none;}}
   .overlay[hidden]{display:none;}
   .ov-top{display:flex; align-items:center; justify-content:space-between; gap:10px; flex:none;}
   .ov-label{font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); font-weight:900;}
-  .ov-close{width:38px; height:38px; border-radius:50%; background:#F1ECDF; display:grid; place-items:center; font-size:17px; color:var(--ink-2);}
-  .ov-body{flex:1; display:flex; flex-direction:column; justify-content:center; text-align:center; padding:8px 0;}
-  .ov-ko{
-    font-size:clamp(38px,12.4vw,60px); line-height:1.24; font-weight:800; letter-spacing:-1.4px; margin:0;
-    word-break:keep-all;
+  .ov-close{width:40px; height:40px; border-radius:50%; background:#F1ECDF; display:grid; place-items:center; font-size:17px; color:var(--ink-2);}
+  .ov-body{
+    flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;
+    padding:0 0 7vh; min-height:0;
   }
+  .ov-ko{
+    font-size:clamp(36px,11.4vw,56px); line-height:1.22; font-weight:800; letter-spacing:-1.6px; margin:0;
+    word-break:keep-all; overflow-wrap:break-word;
+  }
+  .ov-spice{display:flex; gap:8px; justify-content:center; align-items:center; margin:22px 0 0; color:var(--accent);}
+  .ov-spice[hidden]{display:none;}
+  .ov-spice svg{width:27px; height:27px; fill:none; stroke:currentColor;}
+  .ov-spice svg.off{color:#E3D9C3;}
   .ov-addr{
     display:none; margin:16px auto 0; max-width:340px;
     background:#F7F3EA; border:1px solid var(--line); border-radius:12px;
@@ -238,16 +261,34 @@
   .ov-addr.on{display:block;}
   .ov-rom{font-size:12.5px; color:var(--muted); letter-spacing:.02em; margin:14px 0 0; font-style:italic;}
   .ov-div{width:44px; height:2px; background:var(--line); margin:22px auto;}
-  .ov-en{font-size:15px; font-weight:700; margin:0; color:var(--ink);}
-  .ov-ja{font-size:13px; color:var(--ink-2); margin:6px 0 0;}
-  .ov-foot{display:flex; gap:8px; flex:none; justify-content:center; flex-wrap:wrap;}
-  .ovbtn{
-    display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:800;
-    padding:11px 16px; border-radius:999px; border:1px solid var(--line); color:var(--ink-2); background:#fff;
+  .ov-en{font-size:16px; font-weight:700; margin:0; color:var(--ink); letter-spacing:-.2px;}
+  .ov-ja{font-size:13px; color:var(--ink-2); margin:7px 0 0;}
+  .overlay.ja .ov-ja{font-size:17px; font-weight:600; color:var(--ink); margin-top:9px;}
+  .ov-reply{flex:none; text-align:center; margin:26px 0 0;}
+  .ov-reply[hidden]{display:none;}
+  .ov-reply .rl{font-size:9.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); font-weight:800; margin:0 0 7px;}
+  .ov-reply .rb{display:flex; gap:8px; justify-content:center;}
+  .ov-reply button{
+    display:inline-flex; align-items:center; gap:6px; padding:9px 16px; border-radius:999px;
+    border:1px solid var(--line); background:#fff; color:var(--ink-2); transition:background .15s ease, border-color .15s ease;
   }
-  .ovbtn.solid{background:var(--ink); color:#fff; border-color:var(--ink);}
-  .ovbtn svg{width:15px; height:15px;}
-  .ov-hint{text-align:center; font-size:10.5px; color:var(--muted); margin:12px 0 0; flex:none;}
+  .ov-reply button b{font-size:15px; font-weight:800; letter-spacing:-.3px; line-height:1;}
+  .ov-reply button span{font-size:9.5px; letter-spacing:.06em; text-transform:uppercase; font-weight:700; color:var(--muted);}
+  .ov-reply button.on{background:var(--ink); border-color:var(--ink); color:#fff;}
+  .ov-reply button.on span{color:rgba(255,255,255,.72);}
+  .ov-foot{display:flex; gap:9px; flex:none; justify-content:center;}
+  .ovbtn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px; font-size:14px; font-weight:800;
+    padding:15px 20px; border-radius:14px; border:1px solid var(--line); color:var(--ink-2); background:#fff;
+  }
+  .ovbtn svg{width:16px; height:16px;}
+  .ovbtn.solid{
+    flex:1.6; background:var(--accent); color:#fff; border-color:var(--accent);
+    box-shadow:0 12px 22px -14px rgba(222,79,39,.95);
+  }
+  .ovbtn.solid:active{transform:translateY(1px);}
+  .ovbtn.ghost{flex:1; background:#fff;}
+  .ov-hint{text-align:center; font-size:10.5px; color:var(--muted); margin:11px 0 0; flex:none;}
 
   .empty{padding:40px 0; text-align:center; color:var(--muted); font-size:13px;}
   .footer{margin:34px 0 0; padding-top:16px; border-top:1px solid var(--line); font-size:10.5px; color:var(--muted); line-height:1.6;}
@@ -303,18 +344,26 @@
   </div>
   <div class="ov-body">
     <p class="ov-ko" id="ovKo"></p>
+    <div class="ov-spice" id="ovSpice" hidden></div>
     <p class="ov-rom" id="ovRom"></p>
     <p class="ov-addr" id="ovAddr"></p>
     <div class="ov-div"></div>
     <p class="ov-en" id="ovEn"></p>
     <p class="ov-ja" id="ovJa"></p>
+    <div class="ov-reply" id="ovReply">
+      <p class="rl" id="ovReplyLabel">What did they say?</p>
+      <div class="rb">
+        <button data-answer="yes"><b>네</b><span id="ovYesTxt">Yes</span></button>
+        <button data-answer="no"><b>아니요</b><span id="ovNoTxt">No</span></button>
+      </div>
+    </div>
   </div>
   <div class="ov-foot">
-    <button class="ovbtn" id="ovSpeak">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h3l5 4V5L7 9H4z"/><path d="M16.5 8.5a5 5 0 010 7"/></svg>
+    <button class="ovbtn solid" id="ovSpeak">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h3l5 4V5L7 9H4z"/><path d="M16.5 8.5a5 5 0 010 7"/></svg>
       <span id="ovSpeakTxt">Play Korean</span>
     </button>
-    <button class="ovbtn solid" id="ovStar">
+    <button class="ovbtn ghost" id="ovStar">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9L12 3.6z"/></svg>
       <span id="ovStarTxt">Save</span>
     </button>
@@ -330,7 +379,7 @@
 const T = {
   en: {
     tagline: "Tap. Show. Done.",
-    lede: "The Korean card you point at the counter. No Korean needed — 66 ready-made lines for restaurants, cafés, taxis, Olive Young and pharmacies.",
+    lede: "66 Korean cards for the counter, taxi or pharmacy. Works offline.",
     quick: "Quick cards",
     quickSub: "Most used",
     pick: "Pick your situation",
@@ -343,6 +392,11 @@ const T = {
     save: "Save",
     savedOn: "Saved",
     hint: "Turn your brightness up · show this screen",
+    replyLabel: "What did they say?",
+    yes: "Yes",
+    no: "No",
+    priceStamp: "Prices as of December 2026",
+    mapBtn: "Open in Naver Map",
     taxiBtn: "Taxi card",
     phrases: "phrases",
     staffNote: "<b>How it works:</b> tap a card, hold the phone up, and let the screen do the talking. Tap “Play Korean” if you'd rather have it read out loud.",
@@ -360,7 +414,7 @@ const T = {
   },
   ja: {
     tagline: "タップして、見せて、終わり。",
-    lede: "カウンターで見せるだけの韓国語カード。レストラン・カフェ・タクシー・オリーブヤング・薬局で使える66フレーズ。",
+    lede: "カウンター・タクシー・薬局で見せるだけの韓国語カード66枚。オフラインでも使えます。",
     quick: "クイックカード",
     quickSub: "よく使う順",
     pick: "シチュエーションを選ぶ",
@@ -373,6 +427,11 @@ const T = {
     save: "保存",
     savedOn: "保存済み",
     hint: "画面を明るくして見せてください",
+    replyLabel: "相手の返事は？",
+    yes: "はい",
+    no: "いいえ",
+    priceStamp: "料金は2026年12月時点",
+    mapBtn: "NAVERマップで開く",
     taxiBtn: "タクシーカード",
     phrases: "フレーズ",
     staffNote: "<b>使い方：</b>カードをタップして画面を相手に向けるだけ。読み上げたいときは「韓国語を再生」を押します。",
@@ -391,19 +450,19 @@ const T = {
 };
 
 const CATS = [
-  { id:"restaurant", icon:"utensils", ko:"식당", en:"Restaurant", ja:"レストラン", desc:"Order, spice level, no cilantro", jdesc:"注文・辛さ・パクチー抜き" },
-  { id:"cafe", icon:"cup", ko:"카페", en:"Café & Dessert", ja:"カフェ", desc:"Sizes, ice, to-go, Wi-Fi", jdesc:"サイズ・氷・テイクアウト" },
-  { id:"shop", icon:"bag", ko:"쇼핑·약국", en:"Shop & Pharmacy", ja:"買い物・薬局", desc:"Tax refund, testers, medicine", jdesc:"免税・テスター・薬" },
-  { id:"taxi", icon:"car", ko:"택시·교통", en:"Taxi & Transit", ja:"タクシー・交通", desc:"Addresses, cards, exits", jdesc:"住所・カード・出口" },
-  { id:"cvs", icon:"store", ko:"편의점", en:"Convenience Store", ja:"コンビニ", desc:"Heat it up, top up T-money", jdesc:"温める・チャージ" },
-  { id:"help", icon:"help", ko:"긴급·도움", en:"Help & Emergency", ja:"困ったとき", desc:"Lost phone, police, hospital", jdesc:"紛失・警察・病院" }
+  { id:"restaurant", icon:"utensils", t:"#FCE8DF", ko:"식당", en:"Restaurant", ja:"レストラン", desc:"Order, spice level, no cilantro", jdesc:"注文・辛さ・パクチー抜き" },
+  { id:"cafe", icon:"cup", t:"#E8F0E4", ko:"카페", en:"Café & Dessert", ja:"カフェ", desc:"Sizes, ice, to-go, Wi-Fi", jdesc:"サイズ・氷・テイクアウト" },
+  { id:"shop", icon:"bag", t:"#E6EEF5", ko:"쇼핑·약국", en:"Shop & Pharmacy", ja:"買い物・薬局", desc:"Tax refund, testers, medicine", jdesc:"免税・テスター・薬" },
+  { id:"taxi", icon:"car", t:"#E6EEF5", ko:"택시·교통", en:"Taxi & Transit", ja:"タクシー・交通", desc:"Addresses, cards, exits", jdesc:"住所・カード・出口" },
+  { id:"cvs", icon:"store", t:"#E8F0E4", ko:"편의점", en:"Convenience Store", ja:"コンビニ", desc:"Heat it up, top up T-money", jdesc:"温める・チャージ" },
+  { id:"help", icon:"help", t:"#FCE8DF", ko:"긴급·도움", en:"Help & Emergency", ja:"困ったとき", desc:"Lost phone, police, hospital", jdesc:"紛失・警察・病院" }
 ];
 
 const CARDS = [
   /* restaurant */
   { id:"r1", cat:"restaurant", ko:"이거 하나 주세요.", rom:"i-geo ha-na ju-se-yo", en:"One of these, please.", ja:"これを1つください。", quick:1 },
-  { id:"r2", cat:"restaurant", ko:"덜 맵게 해 주세요.", rom:"deol maep-ge hae ju-se-yo", en:"A little less spicy, please.", ja:"辛さ控えめでお願いします。", quick:1 },
-  { id:"r3", cat:"restaurant", ko:"안 맵게 해 주세요.", rom:"an maep-ge hae ju-se-yo", en:"Not spicy at all, please.", ja:"辛くしないでください。" },
+  { id:"r2", cat:"restaurant", ko:"덜 맵게 해 주세요.", rom:"deol maep-ge hae ju-se-yo", en:"A little less spicy, please.", ja:"辛さ控えめでお願いします。", quick:1, spice:1 },
+  { id:"r3", cat:"restaurant", ko:"안 맵게 해 주세요.", rom:"an maep-ge hae ju-se-yo", en:"Not spicy at all, please.", ja:"辛くしないでください。", spice:0 },
   { id:"r4", cat:"restaurant", ko:"고수 빼 주세요.", rom:"go-su ppae ju-se-yo", en:"No cilantro, please.", ja:"パクチー抜きでお願いします。" },
   { id:"r5", cat:"restaurant", ko:"오이 빼 주세요.", rom:"o-i ppae ju-se-yo", en:"No cucumber, please.", ja:"きゅうり抜きでお願いします。" },
   { id:"r6", cat:"restaurant", ko:"돼지고기 빼 주세요.", rom:"dwae-ji-go-gi ppae ju-se-yo", en:"No pork, please.", ja:"豚肉抜きでお願いします。" },
@@ -663,7 +722,8 @@ const ICONS = {
   car:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h14M4 16l1.4-5.2A2 2 0 017.3 9h9.4a2 2 0 011.9 1.4L20 16v3h-2.5M6.5 19H4v-3"/><circle cx="7.5" cy="16.5" r="1.6"/><circle cx="16.5" cy="16.5" r="1.6"/></svg>',
   store:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l2-5h14l2 5"/><path d="M3 9h18v2a3 3 0 01-6 0 3 3 0 01-6 0 3 3 0 01-6 0V9z"/><path d="M5 13v8h14v-8"/></svg>',
   help:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2A2.5 2.5 0 0114.5 10c0 1.7-2.5 2-2.5 3.6"/><circle cx="12" cy="17" r=".8" fill="currentColor"/></svg>',
-  taxi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16.5V13l1.6-4.2A2 2 0 017.5 7.5h9a2 2 0 011.9 1.3L20 13v3.5"/><path d="M4 13h16"/><circle cx="7.6" cy="16.8" r="1.5"/><circle cx="16.4" cy="16.8" r="1.5"/></svg>'
+  taxi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16.5V13l1.6-4.2A2 2 0 017.5 7.5h9a2 2 0 011.9 1.3L20 13v3.5"/><path d="M4 13h16"/><circle cx="7.6" cy="16.8" r="1.5"/><circle cx="16.4" cy="16.8" r="1.5"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>'
 };
 
 function t(k){ return T[state.lang][k]; }
@@ -722,28 +782,28 @@ function renderCards(){
     <h1 class="display">${t("tagline").replace(/\.$/, "<em>.</em>")}</h1>
     <p class="lede">${t("lede")}</p>
 
-    <div class="guide">
-      <p class="k">${t("guideK")}</p>
-      <b class="ttl">${t("guideT")}</b>
-      <p class="d">${t("guideD")}</p>
-      <a class="cta" href="https://nohsteve.gumroad.com/l/seoul-pocket/SEOUL3" target="_blank" rel="noopener">${t("guideCta")} <span style="opacity:.7;font-weight:500">· ${t("guideCtaPrice")}</span> →</a>
-      <p class="fine">${t("guideFine")}</p>
-    </div>
-
     <div class="sec-head"><h2>${t("quick")}</h2><span>${t("quickSub")} · ${quick.length}</span></div>
     <div class="strip">
-      ${quick.map(c=>`<button class="chipcard" data-phrase="${c.id}"><b>${c.ko}</b><span>${state.lang==="ja"?c.ja:c.en}</span></button>`).join("")}
+      ${quick.map(c=>{const cat=CATS.find(x=>x.id===c.cat); return `<button class="chipcard" data-phrase="${c.id}"><span class="qi" style="--tint:${cat.t}">${ICONS[cat.icon]}</span><b>${c.ko}</b><span>${state.lang==="ja"?c.ja:c.en}</span></button>`;}).join("")}
     </div>
 
     <div class="sec-head"><h2>${t("pick")}</h2><span>${total} ${t("phrases")}</span></div>
     <div class="grid">
       ${CATS.map(c=>`
         <button class="cat" data-cat="${c.id}">
-          <div class="ico">${ICONS[c.icon]}</div>
+          <span class="icoball" style="--tint:${c.t}">${ICONS[c.icon]}</span>
           <span class="count">${CARDS.filter(x=>x.cat===c.id).length}</span>
           <b>${state.lang==="ja"?c.ja:c.en}</b>
           <i>${state.lang==="ja"?c.jdesc:c.desc}</i>
         </button>`).join("")}
+    </div>
+
+    <div class="guide">
+      <p class="k">${t("guideK")}</p>
+      <b class="ttl">${t("guideT")}</b>
+      <p class="d">${t("guideD")}</p>
+      <a class="cta" href="https://nohsteve.gumroad.com/l/seoul-pocket/SEOUL3" target="_blank" rel="noopener">${t("guideCta")} <span style="opacity:.7;font-weight:500">· ${t("guideCtaPrice")}</span> →</a>
+      <p class="fine">${t("guideFine")}</p>
     </div>
 
     ${savedList.length?`<div class="sec-head"><h2>${t("saved")}</h2><span>${savedList.length}</span></div>
@@ -781,6 +841,7 @@ function renderSpots(){
     <h1 class="display" style="font-size:32px">${state.lang==="ja"?"最初の5エリア":"Five places to start"}</h1>
     <p class="lede">${state.lang==="ja"?"観光地ではなく、実際に食事をして歩くエリア。韓国語名と住所つき。":"Not a checklist — the five areas worth giving a day to, with the Korean names locals use."}</p>
     <div class="rule"></div>
+    <p class="stamp">${t("priceStamp")}</p>
     ${AREAS.map(a=>`
       <div class="area ${a.cls} ${state.openArea===a.id?"open":""}" data-area="${a.id}">
         <button class="art" data-areatoggle="${a.id}">
@@ -794,9 +855,14 @@ function renderSpots(){
             <div class="place">
               <div class="top"><span class="ko">${p.ko}</span><span class="en">${p.rom}</span></div>
               <p class="desc">${p.desc[state.lang]}</p>
-              <button class="taxi" data-taxi="${a.id}:${i}">
-                ${ICONS.taxi}<span>${t("taxiBtn")}</span>
-              </button>
+              <div class="place-actions">
+                <button class="taxi" data-taxi="${a.id}:${i}">
+                  ${ICONS.taxi}<span>${t("taxiBtn")}</span>
+                </button>
+                <a class="mapbtn" href="https://map.naver.com/p/search/${encodeURIComponent(p.ko)}" target="_blank" rel="noopener">
+                  ${ICONS.pin}<span>${t("mapBtn")}</span>
+                </a>
+              </div>
             </div>`).join("")}
         </div>
       </div>`).join("")}
@@ -805,25 +871,69 @@ function renderSpots(){
 }
 
 /* ---------------- overlay ---------------- */
+const CHILI = (on) => `<svg viewBox="0 0 24 24" class="${on?"on":"off"}" aria-hidden="true"><path d="M17.8 7.2c.9 4.5-1.2 9.1-5.3 11.1-2.4 1.1-5 .9-6.6-.7" stroke-width="4.4" stroke-linecap="round"/><path d="M17.7 7.6c-.3-1.7.5-3 2.2-3.5" stroke-width="2.1" stroke-linecap="round"/></svg>`;
+
+function renderSpice(card){
+  const el = $("#ovSpice");
+  if(typeof card.spice !== "number"){ el.hidden = true; el.innerHTML = ""; el.removeAttribute("aria-label"); return; }
+  el.innerHTML = [0,1,2].map(i => CHILI(i < card.spice)).join("");
+  el.hidden = false;
+  el.setAttribute("aria-label", card.spice ? `Spice level ${card.spice} of 3` : "Not spicy");
+}
+
+/* screen wake lock — keep the card visible while it is on screen */
+let wakeLock = null;
+async function acquireWakeLock(){
+  try{
+    if("wakeLock" in navigator && !wakeLock){
+      wakeLock = await navigator.wakeLock.request("screen");
+      wakeLock.addEventListener("release", () => { wakeLock = null; });
+    }
+  }catch(e){ wakeLock = null; }
+}
+function releaseWakeLock(){
+  try{ if(wakeLock){ wakeLock.release(); wakeLock = null; } }catch(e){ wakeLock = null; }
+}
+document.addEventListener("visibilitychange", () => {
+  if(document.visibilityState === "visible" && !$("#overlay").hidden) acquireWakeLock();
+});
+
+function resetAnswer(){
+  document.querySelectorAll("#ovReply button").forEach(b => b.classList.remove("on"));
+}
+function showOverlay(withReply){
+  const ov = $("#overlay");
+  ov.classList.toggle("ja", state.lang === "ja");
+  $("#ovReplyLabel").textContent = t("replyLabel");
+  $("#ovYesTxt").textContent = t("yes");
+  $("#ovNoTxt").textContent = t("no");
+  $("#ovReply").hidden = !withReply;
+  resetAnswer();
+  ov.hidden = false;
+  document.body.style.overflow = "hidden";
+  acquireWakeLock();
+}
+
 function openCard(card){
   currentCard = card;
   $("#ovLabel").textContent = t("showToStaff");
   $("#ovKo").textContent = card.ko;
   $("#ovRom").textContent = "/ " + card.rom + " /";
   $("#ovAddr").textContent = ""; $("#ovAddr").classList.remove("on"); $("#ovRom").style.display="";
+  renderSpice(card);
   $("#ovEn").textContent = card.en;
   $("#ovJa").textContent = card.ja;
   $("#ovSpeakTxt").textContent = t("playKorean");
   $("#ovStar").style.display = "";
   $("#ovStarTxt").textContent = saved.includes(card.id) ? t("savedOn") : t("save");
   $("#ovHint").textContent = t("hint");
-  $("#overlay").hidden = false;
-  document.body.style.overflow = "hidden";
+  showOverlay(true);
 }
 function closeCard(){
   $("#overlay").hidden = true;
   document.body.style.overflow = "";
   currentCard = null;
+  releaseWakeLock();
   if(window.speechSynthesis) speechSynthesis.cancel();
 }
 function openTaxiCard(areaId, idx){
@@ -834,13 +944,13 @@ function openTaxiCard(areaId, idx){
   $("#ovRom").style.display = "none";
   $("#ovAddr").textContent = p.addr;
   $("#ovAddr").classList.add("on");
+  $("#ovSpice").hidden = true; $("#ovSpice").innerHTML = "";
   $("#ovEn").textContent = state.lang==="ja" ? "この住所までお願いします。" : "Please take me to this address.";
   $("#ovJa").textContent = state.lang==="ja" ? "（住所は上のとおりです）" : "ここまでお願いします。（上の住所）";
   $("#ovSpeakTxt").textContent = t("playKorean");
   $("#ovStar").style.display = "none";
   $("#ovHint").textContent = t("hint");
-  $("#overlay").hidden = false;
-  document.body.style.overflow = "hidden";
+  showOverlay(false);
 }
 
 /* ---------------- events ---------------- */
@@ -875,6 +985,9 @@ document.addEventListener("click", e => {
 
   const tx = e.target.closest("[data-taxi]");
   if(tx){ const [a,i] = tx.dataset.taxi.split(":"); openTaxiCard(a, +i); return; }
+
+  const ans = e.target.closest("[data-answer]");
+  if(ans){ resetAnswer(); ans.classList.add("on"); return; }
 });
 
 $("#back").addEventListener("click", () => { state.cat = null; render(); });

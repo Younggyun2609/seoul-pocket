@@ -1,5 +1,5 @@
 /* Seoul Pocket — offline shell */
-const CACHE = "seoul-pocket-v0.1.2";
+const CACHE = "seoul-pocket-v0.1.3";
 const ASSETS = [
   "./",
   "./index.html",
