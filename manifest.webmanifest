@@ -1,0 +1,16 @@
+{
+  "name": "Seoul Pocket — 1-Tap Korean Order & Travel Card",
+  "short_name": "Seoul Pocket",
+  "description": "Point-and-show Korean cards for restaurants, cafés, taxis, Olive Young and pharmacies in Seoul.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F3EA",
+  "theme_color": "#14171C",
+  "lang": "en",
+  "icons": [
+    { "src": "icons/icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
