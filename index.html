@@ -252,6 +252,14 @@
   .empty{padding:40px 0; text-align:center; color:var(--muted); font-size:13px;}
   .footer{margin:34px 0 0; padding-top:16px; border-top:1px solid var(--line); font-size:10.5px; color:var(--muted); line-height:1.6;}
   .footer b{color:var(--ink-2);}
+  .footer .flink{display:inline-block; margin-top:7px; color:var(--accent-ink); text-decoration:none; border-bottom:1px solid rgba(142,46,19,.28);}
+  .guide{margin:18px 0 6px; padding:16px 16px 14px; border:1px solid var(--line); border-radius:var(--radius); background:linear-gradient(180deg,#FFFFFF,#FBF6EA); box-shadow:var(--shadow);}
+  .guide .k{font-size:10px; letter-spacing:.15em; text-transform:uppercase; color:var(--muted); margin:0 0 7px;}
+  .guide b.ttl{display:block; font-family:var(--serif); font-weight:600; font-size:21px; line-height:1.18; margin:0 0 6px; color:var(--ink);}
+  .guide p.d{margin:0 0 12px; font-size:13px; line-height:1.5; color:var(--ink-2);}
+  .guide a.cta{display:flex; align-items:center; justify-content:center; gap:7px; padding:12px 14px; border-radius:12px; background:var(--ink); color:#fff; text-decoration:none; font-size:13.5px; font-weight:600; letter-spacing:.01em;}
+  .guide a.cta:active{transform:translateY(1px);}
+  .guide .fine{margin:8px 0 0; font-size:10.5px; line-height:1.5; color:var(--muted);}
 </style>
 </head>
 <body>
@@ -340,7 +348,13 @@ const T = {
     staffNote: "<b>How it works:</b> tap a card, hold the phone up, and let the screen do the talking. Tap “Play Korean” if you'd rather have it read out loud.",
     essNote: "Prices and rules checked December 2026. They change — check the official page before a big purchase.",
     spotsNote: "Koreans search these names in Korean. Tap “Taxi card” to show a driver the name and address.",
-    footer: "<b>Seoul Pocket</b> v0.1 · Demo build. Works offline once added to your home screen.<br>Everyday Korean for travellers, written in Seoul.",
+    footer: "<b>Seoul Pocket</b> v0.1 · Free web app. Works offline once added to your home screen.<br>Everyday Korean for travellers, written in Seoul.<br><a class=\"flink\" href=\"https://nohsteve.gumroad.com/l/seoul-pocket/SEOUL3\" target=\"_blank\" rel=\"noopener\">Offline PDF guide · $7.90 launch →</a>",
+    guideK: "Offline PDF guide",
+    guideT: "The 16-page field guide",
+    guideD: "Airport to city, T-money, tax refunds, five neighbourhoods and a 3-day plan. Read it on the flight, no signal needed.",
+    guideCta: "Get the PDF guide",
+    guideCtaPrice: "$7.90",
+    guideFine: "$9.90 · $2 off with launch code SEOUL3 · 7-day money back",
     langName: "English",
     tabCards: "Cards", tabEssentials: "Essentials", tabSpots: "Spots", brandsub: "1-Tap Order & Travel Card"
   },
@@ -364,7 +378,13 @@ const T = {
     staffNote: "<b>使い方：</b>カードをタップして画面を相手に向けるだけ。読み上げたいときは「韓国語を再生」を押します。",
     essNote: "料金・制度は2026年12月時点。変更されることがあるので、大きな買い物の前に公式情報を確認してください。",
     spotsNote: "韓国の人は韓国語名で検索します。「タクシーカード」で運転手に名前と住所を見せられます。",
-    footer: "<b>Seoul Pocket</b> v0.1 · デモ版。ホーム画面に追加するとオフラインでも使えます。<br>ソウルで書いた、旅行者のための韓国語。",
+    footer: "<b>Seoul Pocket</b> v0.1 · 無料のウェブアプリ。ホーム画面に追加するとオフラインでも使えます。<br>ソウルで書いた、旅行者のための韓国語。<br><a class=\"flink\" href=\"https://nohsteve.gumroad.com/l/seoul-pocket/SEOUL3\" target=\"_blank\" rel=\"noopener\">オフラインPDFガイド · $7.90 →</a>",
+    guideK: "オフラインPDFガイド",
+    guideT: "16ページのフィールドガイド",
+    guideD: "空港から市内へ、T-money、免税、5つのエリア、3日間プラン。飛行機の中で読めます。通信不要。",
+    guideCta: "PDFガイドを入手",
+    guideCtaPrice: "$7.90",
+    guideFine: "$9.90 · ローンチコード SEOUL3 で $2 引き · 7日間返金保証",
     langName: "日本語",
     tabCards: "カード", tabEssentials: "基本情報", tabSpots: "スポット", brandsub: "1タップ注文＆旅カード"
   }
@@ -701,6 +721,14 @@ function renderCards(){
     <p class="kicker">Seoul · ${state.lang==="ja"?"2026年冬":"Winter 2026"}</p>
     <h1 class="display">${t("tagline").replace(/\.$/, "<em>.</em>")}</h1>
     <p class="lede">${t("lede")}</p>
+
+    <div class="guide">
+      <p class="k">${t("guideK")}</p>
+      <b class="ttl">${t("guideT")}</b>
+      <p class="d">${t("guideD")}</p>
+      <a class="cta" href="https://nohsteve.gumroad.com/l/seoul-pocket/SEOUL3" target="_blank" rel="noopener">${t("guideCta")} <span style="opacity:.7;font-weight:500">· ${t("guideCtaPrice")}</span> →</a>
+      <p class="fine">${t("guideFine")}</p>
+    </div>
 
     <div class="sec-head"><h2>${t("quick")}</h2><span>${t("quickSub")} · ${quick.length}</span></div>
     <div class="strip">
